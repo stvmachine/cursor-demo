@@ -18,6 +18,5 @@ A lightweight workspace to demo how Cursor/Cline can use local rules plus extern
 5. Craft a conventional commit message using the cheat sheet.
 
 ## Notes
-- Keep `.cursor/rules` out of commits (see `014-never-commit-rules.mdc`).
 - Use the workflow guide as your live script to stay on track.
 - Add any new sample assets under `docs/examples/` so they are easy to load.

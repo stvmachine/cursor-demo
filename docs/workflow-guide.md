@@ -5,7 +5,6 @@ A short, repeatable flow to show how Cursor/Cline use rules, PDFs, and Swagger/O
 ## Pre-demo (2 minutes)
 - Open `.cursor/rules/README.md` and point out always-on vs on-demand rules.
 - Mention the sample assets in `docs/examples/`.
-- Note: keep `.cursor/rules` out of commits.
 
 ## Live flow (8–10 minutes)
 1) **Load rules + persona**

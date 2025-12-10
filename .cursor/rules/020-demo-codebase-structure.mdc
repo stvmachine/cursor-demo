@@ -1,0 +1,18 @@
+---
+description: Demo workspace structure and how to navigate the example assets
+alwaysApply: true
+---
+# Demo Codebase Structure
+
+## Layout
+- `README.md` — quick orientation for the demo
+- `.cursor/rules/` — rule set used by the agent (copied from a real repo)
+- `docs/workflow-guide.md` — step-by-step script for showing Cursor/Cline
+- `docs/examples/` — sample external assets (PDF + OpenAPI/Swagger)
+- `docs/templates/` — ADR template + conventional commit cheat sheet
+- `docs/decisions/` — saved ADRs for the demo
+
+## Demo Notes
+- Treat this repo as read-mostly; it exists to showcase prompts + rules.
+- Keep changes minimal and focused on the scenario being demonstrated.
+- When adding new assets, drop them in `docs/examples/` so they are easy to reference in prompts.
