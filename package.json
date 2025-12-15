@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@sylphx/pdf-reader-mcp": "^2.0.8"
+  }
+}

@@ -29,47 +29,212 @@ footer: '© 2025'
 
 ---
 
-## Traditional Editor (VS Code, etc.)
+## The Stack: Models → Tools → Agents
 
-- **Manual coding** - You write everything
-- **Autocomplete** - Basic suggestions
-- **Extensions** - Separate tools
-- **No AI context** - Limited understanding
+**Models (LLMs)**
+- Stateless text generators (GPT-4, Claude, etc.)
+- Token-in, token-out
+- No memory, no tools, no context persistence
 
-**You are the driver**
+**Tools**
+- Extensions that call models
+- Limited scope (autocomplete, chat, search)
+- User-driven execution
 
----
-
-## ChatGPT / Copilot Chat
-
-- **Conversational AI** - Ask questions, get answers
-- **No codebase context** - Generic responses
-- **Copy-paste workflow** - Manual integration
-- **No tool execution** - Just text generation
-
-**AI is a consultant**
+**Agents**
+- Autonomous systems that use models + tools
+- Stateful, context-aware, goal-oriented
+- Can execute actions, not just generate text
 
 ---
 
-## Agent Model (Cline)
+## Models: The Foundation
 
-- **Autonomous execution** - Runs tools, edits files
-- **Codebase-aware** - Understands your project
-- **Rule-driven** - Follows your conventions
-- **Tool orchestration** - Git, terminal, file ops
+**What they are:**
+- Large Language Models (LLMs) - neural networks trained on text
+- Function: `(prompt, context) → tokens`
+- Examples: GPT-4, Claude, Llama, Mistral
 
-**AI is your pair programmer**
+**Limitations:**
+- No codebase awareness (unless you paste it)
+- No tool execution (just text generation)
+- No memory between calls
+- No understanding of your project structure
+
+**Use case:** Text generation, Q&A, code snippets
 
 ---
 
-## The Key Difference
+## Editors with AI: Inline Assistance
 
-| Feature | Editor | ChatGPT | Agent (Cline) |
-|---------|--------|---------|---------------|
-| Codebase Context | ❌ | ❌ | ✅ |
-| Tool Execution | ❌ | ❌ | ✅ |
-| Rule Following | ❌ | ❌ | ✅ |
-| Autonomous | ❌ | ❌ | ✅ |
+**Architecture:**
+```
+Editor → AI Service → Model → Suggestions → Editor
+```
+
+**Examples:**
+- VS Code + GitHub Copilot
+- IntelliJ + AI Assistant
+- Cursor inline completions
+
+**Characteristics:**
+- **Reactive** - Triggers on typing
+- **Local context** - Only sees open files
+- **No execution** - Just suggestions
+- **No project awareness** - Can't see full codebase
+
+**Limitation:** You still write the code, AI just helps
+
+---
+
+## Browser-Based AI: Conversational Interface
+
+**Architecture:**
+```
+Browser → API → Model → Response → Browser
+```
+
+**Examples:**
+- ChatGPT web interface
+- Claude web app
+- Perplexity, etc.
+
+**Characteristics:**
+- **Stateless** - Each conversation is isolated
+- **No tool access** - Can't read files, run commands
+- **Manual context** - You paste code/docs
+- **Generic responses** - No project-specific knowledge
+
+**Use case:** Learning, brainstorming, code review (manual)
+
+---
+
+## Tools with AI: Integrated but Limited
+
+**Architecture:**
+```
+Tool → AI Service → Model → Response → Tool UI
+```
+
+**Examples:**
+- GitHub Copilot Chat (in VS Code)
+- JetBrains AI Assistant
+- Tabnine Chat
+
+**Characteristics:**
+- **Integrated** - Works within your editor
+- **Limited context** - May see open files
+- **No execution** - Can't run commands or edit files
+- **Chat-based** - Conversational, not autonomous
+
+**Limitation:** Still requires copy-paste workflow
+
+---
+
+## Agents: Autonomous Tool-Using Systems
+
+**Architecture:**
+```
+Agent → Model → Tool Calls → Execution → Results → Model → Next Action
+```
+
+**Examples:**
+- Cline (in Cursor)
+- Aider
+- Continue.dev
+- AutoGPT-style systems
+
+**Key Components:**
+1. **LLM** - Decision making
+2. **Tool registry** - Available actions (read file, write file, run command)
+3. **State management** - Tracks context, goals, progress
+4. **Execution engine** - Actually runs the tools
+
+---
+
+## Agents: What Makes Them Different
+
+**Autonomous execution:**
+- Can read files, write files, run commands
+- Makes decisions about what to do next
+- Iterates until goal is achieved
+
+**Codebase awareness:**
+- Indexes your project structure
+- Understands dependencies and relationships
+- Can search across entire codebase
+
+**Stateful:**
+- Remembers context across tool calls
+- Tracks what it's done
+- Can reason about progress
+
+**Goal-oriented:**
+- Takes high-level instructions
+- Breaks down into steps
+- Executes plan autonomously
+
+---
+
+## MCP: Model Context Protocol
+
+**What it is:**
+- Protocol for extending agents with external tools
+- Standardized interface for tool integration
+- Enables agents to use databases, APIs, file systems, etc.
+
+**Architecture:**
+```
+Agent → MCP Client → MCP Server → External Tool → Results
+```
+
+**Examples:**
+- PDF reader MCP - Read and parse PDFs
+- Database MCP - Query databases
+- API MCP - Call external APIs
+- File system MCP - Advanced file operations
+
+**Why it matters:**
+- Agents are only as powerful as their tools
+- MCP standardizes tool integration
+- Enables composable, extensible agents
+
+---
+
+## Comparison Matrix
+
+| Aspect | Model | Editor+AI | Browser AI | Tool+AI | Agent | Agent+MCP |
+|--------|-------|-----------|------------|---------|-------|-----------|
+| **Context** | None | Open files | Manual paste | Open files | Full codebase | Full + external |
+| **Execution** | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| **Autonomy** | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+| **Tool Access** | ❌ | ❌ | ❌ | ❌ | Built-in | Built-in + extensible |
+| **State** | Stateless | Session | Conversation | Session | Persistent | Persistent |
+| **Goal-oriented** | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ |
+
+---
+
+## The Evolution Path
+
+**Level 1: Models**
+- Just text generation
+- You do everything
+
+**Level 2: Editor + AI**
+- Inline suggestions
+- You still write most code
+
+**Level 3: Tools + AI**
+- Chat interface in editor
+- You copy-paste results
+
+**Level 4: Agents**
+- Autonomous execution
+- You describe, agent does
+
+**Level 5: Agents + MCP**
+- Extensible capabilities
+- Can use any external tool
 
 ---
 
@@ -185,34 +350,73 @@ cursor-cline-demo/
 
 ---
 
-## PDF Reader MCP
+## PDF Reader MCP: @sylphx/pdf-reader-mcp
 
-**Use case:** Extract information from PDFs
+**Real implementation:**
+- Production-ready MCP server
+- 5-10x faster parallel processing
+- 94%+ test coverage
+- Y-coordinate content ordering
 
-**Example prompt:**
+**Installation:**
+```bash
+npm install -D @sylphx/pdf-reader-mcp
 ```
-"Summarize the key points from 
-docs/examples/demo-brief.pdf"
-```
 
-**Cline can:**
-- Read PDF content
-- Extract text
-- Summarize
-- Answer questions about content
+**Cursor Configuration:**
+```json
+{
+  "mcpServers": {
+    "pdf-reader": {
+      "command": "npx",
+      "args": ["-y", "@sylphx/pdf-reader-mcp"]
+    }
+  }
+}
+```
 
 ---
 
-## PDF Example Output
+## PDF Reader MCP: Usage
 
-**Input:** Resume PDF
-**Output:**
-- Profile summary
-- Skills extracted
-- Experience timeline
-- Education details
+**Example prompt:**
+```
+"Read and summarize the key points from 
+docs/examples/demo-brief.pdf"
+```
 
-**No manual reading required**
+**What happens:**
+1. MCP server receives request
+2. Extracts text from PDF (parallel processing)
+3. Returns structured content to agent
+4. Agent summarizes and answers questions
+
+**Capabilities:**
+- Extract full text
+- Extract specific pages
+- Extract metadata (page count, etc.)
+- Extract images
+- Preserve document layout (Y-coordinate ordering)
+
+---
+
+## PDF Example: Real Output
+
+**Input:** `docs/examples/demo-brief.pdf` (Resume)
+
+**MCP extracts:**
+- Profile: Frontend-focused Senior Software Engineer
+- Skills: React, TypeScript, Node.js, AWS, etc.
+- Experience: 10+ years, multiple companies
+- Education: Master's in Informatics Engineering
+
+**Agent can then:**
+- Summarize key points
+- Answer specific questions
+- Extract requirements
+- Generate insights
+
+**No manual reading or copy-paste required**
 
 ---
 

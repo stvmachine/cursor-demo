@@ -5,17 +5,19 @@ A lightweight workspace to demo how Cursor/Cline can use local rules plus extern
 ## What's inside
 - `.cursor/rules/` — demo rule set (copied from a real project) + README
 - `docs/workflow-guide.md` — step-by-step script for the live demo
-- `docs/examples/sample-openapi.yaml` — small OpenAPI spec for API-centric prompts
-- `docs/templates/adr-template.md` — ADR skeleton
-- `docs/templates/conventional-commits.md` — quick commit cheat sheet
+- `docs/mcp-setup.md` — MCP server configuration guide
+- `docs/examples/` — sample assets (PDF, OpenAPI, images)
+- `docs/templates/` — ADR skeleton and commit cheat sheet
 - `docs/decisions/` — saved ADRs used in the demo
+- `presentation/` — Marp presentation about Cursor & Cline
 
 ## Quick start for the demo
 1. Open this folder in Cursor and show `.cursor/rules/README.md` to explain rule loading.
-2. Ask Cline to summarize `docs/examples/demo-brief.pdf` to prove PDF ingestion.
-3. Ask for an endpoint description or client stub using `docs/examples/sample-openapi.yaml`.
-4. Record a decision in `docs/decisions/` using the ADR template.
-5. Craft a conventional commit message using the cheat sheet.
+2. **Setup MCP:** Configure PDF Reader MCP (see `docs/mcp-setup.md`)
+3. Ask Cline to summarize `docs/examples/demo-brief.pdf` to prove PDF ingestion.
+4. Ask for an endpoint description or client stub using `docs/examples/sample-openapi.yaml`.
+5. Record a decision in `docs/decisions/` using the ADR template.
+6. Craft a conventional commit message using the cheat sheet.
 
 ## Notes
 - Use the workflow guide as your live script to stay on track.
