@@ -1,0 +1,71 @@
+# MCP Database Usage
+
+## When to Use Database MCP
+
+Always use the PostgreSQL MCP (`mcp-postgres`) when:
+- User asks about database schema, tables, or columns
+- User needs to query or explore database data
+- User asks for database optimization suggestions
+- User wants to understand database structure
+- User needs to generate queries based on schema
+
+## How to Use
+
+1. **Identify database-related requests** - Look for keywords like:
+   - "schema", "tables", "columns", "database"
+   - "query", "SQL", "data"
+   - "optimize", "index", "performance"
+
+2. **Use MCP tools** - The PostgreSQL MCP provides tools to:
+   - List tables and explore schema
+   - Describe table structure (columns, indexes, constraints)
+   - Execute SELECT queries safely
+   - Get query optimization suggestions
+   - Count rows and sample data
+
+## Example Prompts That Should Trigger MCP
+
+- "Show me the schema for the cursor_demo database"
+- "List all tables and their columns"
+- "Find all orders for user alice@example.com"
+- "Suggest indexes to optimize query performance"
+- "What's the structure of the users table?"
+- "Generate a query to find top-selling products"
+
+## Database Configuration
+
+The example database is configured in `.cursor/mcp.json`:
+```json
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "mcp-postgres@latest"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432",
+        "DB_USER": "demo_user",
+        "DB_PASSWORD": "demo_password",
+        "DB_NAME": "cursor_demo"
+      }
+    }
+  }
+}
+```
+
+## Setup
+
+To set up the example database:
+```bash
+cd docs/examples/database
+./setup.sh
+```
+
+See `docs/mcp-setup.md` and `docs/examples/database/README.md` for details.
+
+## Benefits
+
+- **Schema-aware** code generation
+- **Type-safe** database operations
+- **Query optimization** suggestions
+- **Direct exploration** from Cursor without switching tools

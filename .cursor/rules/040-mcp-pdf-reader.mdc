@@ -1,0 +1,48 @@
+# MCP PDF Reader Usage
+
+## When to Use PDF Reader MCP
+
+Always use the PDF Reader MCP (`@sylphx/pdf-reader-mcp`) when:
+- User asks to read, summarize, or extract information from PDF files
+- User references a PDF file path
+- User needs content from PDF documents
+- User asks questions about PDF content
+
+## How to Use
+
+1. **Identify PDF files** - Look for `.pdf` extensions in file paths
+2. **Use MCP tools** - The PDF Reader MCP provides tools to:
+   - Read PDF content and extract text
+   - Extract metadata (page count, etc.)
+   - Extract images from PDFs
+   - Process pages efficiently
+
+## Example Prompts That Should Trigger MCP
+
+- "Summarize `docs/examples/demo-brief.pdf`"
+- "What's in this PDF?" (with file path)
+- "Extract key points from the PDF"
+- "Read the PDF and answer questions about it"
+
+## Benefits
+
+- **5-10x faster** than manual reading
+- **Preserves document layout** with Y-coordinate ordering
+- **Production-ready** with 94%+ test coverage
+- **Handles large PDFs** efficiently
+
+## Configuration
+
+The PDF Reader MCP is configured in `.cursor/mcp.json`:
+```json
+{
+  "mcpServers": {
+    "pdf-reader": {
+      "command": "npx",
+      "args": ["-y", "@sylphx/pdf-reader-mcp"]
+    }
+  }
+}
+```
+
+See `docs/mcp-setup.md` for full setup instructions.

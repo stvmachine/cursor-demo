@@ -564,8 +564,8 @@ Sequential Thinking breaks it down:
 
 **Prompt:**
 ```
-"Fill the ADR template to record the choice 
-to expose /projects with POST/GET"
+"Fill the ADR template to record the decision 
+to use PostgreSQL for the demo database"
 ```
 
 **Result:** Complete ADR file with:
@@ -598,14 +598,16 @@ to expose /projects with POST/GET"
 **Prompt:**
 ```
 "Give me a conventional commit message 
-summarizing the wrapper addition"
+summarizing the database schema changes"
 ```
 
 **Output:**
 ```
-feat(api): add TypeScript client for /projects
+feat(database): add order_items table with foreign keys
 
-Generated with type safety
+- Add order_items table to support order line items
+- Create foreign key relationships to orders and products
+- Add indexes for query performance
 ```
 
 **Consistent, semantic, automated**

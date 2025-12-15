@@ -1,0 +1,15 @@
+# ADR-0002: Rules Architecture for MCP Integration
+
+- Status: Accepted
+- Date: 2025-12-15
+- Owner: Demo Team
+- Context: Need to ensure the AI agent consistently uses MCP servers (PDF Reader and PostgreSQL) when appropriate, rather than attempting manual file reading or database operations. Without explicit rules, the agent might not leverage available MCP tools.
+- Decision: Create dedicated rule files (`.cursor/rules/040-mcp-pdf-reader.mdc` and `.cursor/rules/041-mcp-database.mdc`) that explicitly instruct the agent to use MCP servers for PDF and database operations. These rules are always-on and guide the agent's behavior.
+- Consequences: 
+  - **Positive**: Consistent MCP usage, faster operations, better user experience
+  - **Trade-off**: Rules must be maintained as MCP servers evolve
+  - **Follow-up**: Monitor rule effectiveness and update as needed
+- References: 
+  - `.cursor/rules/040-mcp-pdf-reader.mdc`
+  - `.cursor/rules/041-mcp-database.mdc`
+  - `docs/mcp-setup.md`

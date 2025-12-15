@@ -1,0 +1,15 @@
+# ADR-0003: PDF Reader MCP Integration
+
+- Status: Accepted
+- Date: 2025-12-15
+- Owner: Demo Team
+- Context: Need to efficiently process PDF documents in the demo workspace. Manual PDF reading is slow, error-prone, and doesn't scale. Options considered: manual reading, custom PDF parser, or MCP server.
+- Decision: Use `@sylphx/pdf-reader-mcp` - a production-ready MCP server that provides fast, parallel PDF processing with 94%+ test coverage. Configured via npx for easy setup and maintenance.
+- Consequences:
+  - **Positive**: 5-10x faster PDF processing, preserves document layout, handles large files efficiently
+  - **Trade-off**: Requires MCP server to be running and configured
+  - **Risk**: Dependency on external package (mitigated by using stable, well-maintained package)
+- References:
+  - `docs/mcp-setup.md` (PDF Reader MCP section)
+  - `.cursor/rules/040-mcp-pdf-reader.mdc`
+  - Package: https://www.npmjs.com/package/@sylphx/pdf-reader-mcp
