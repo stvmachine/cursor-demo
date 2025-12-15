@@ -13,7 +13,152 @@ footer: '© 2025'
 ---
 
 <style>
-@import 'theme.css';
+/* Custom Color Theme for Cursor Presentation */
+
+:root {
+  --primary: #6366f1;        /* Indigo - modern tech feel */
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --accent: #10b981;         /* Emerald green - success/action */
+  --accent-orange: #f59e0b;  /* Amber - highlights */
+  --accent-purple: #8b5cf6;  /* Purple - MCP/advanced features */
+  --bg-dark: #1e293b;        /* Dark slate - backgrounds */
+  --bg-light: #f8fafc;       /* Light slate - light backgrounds */
+  --text-primary: #0f172a;   /* Dark text */
+  --text-secondary: #475569; /* Medium text */
+  --code-bg: #1e293b;        /* Dark code blocks */
+  --code-text: #e2e8f0;      /* Light code text */
+  --border: #e2e8f0;         /* Borders */
+}
+
+section {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: var(--text-primary);
+}
+
+section.lead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+section.lead h1 {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+section.lead h2 {
+  color: rgba(255,255,255,0.9);
+}
+
+h1 {
+  color: var(--primary-dark);
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  color: var(--primary);
+}
+
+h3 {
+  color: var(--primary-dark);
+}
+
+strong {
+  color: var(--primary-dark);
+}
+
+code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+
+blockquote {
+  border-left: 4px solid var(--accent-purple);
+  background: rgba(139, 92, 246, 0.1);
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+ul li::marker {
+  color: var(--primary);
+}
+
+ol li::marker {
+  color: var(--primary);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+td {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Accent colors for special elements */
+mark {
+  background: var(--accent-orange);
+  color: var(--text-primary);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+/* Section dividers with gradient */
+section:not(.lead)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-purple) 100%);
+}
+
+/* Header and footer styling */
+header {
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+footer {
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* Special styling for agenda and lists */
+section ul li strong {
+  color: var(--accent);
+}
+
+/* Code block improvements */
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Highlight important callouts */
+section p:has(strong:first-child) {
+  background: rgba(99, 102, 241, 0.1);
+  padding: 1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--primary);
+}
 </style>
 
 
@@ -31,42 +176,33 @@ footer: '© 2025'
 
 
 
-
 ---
-
-
 
 # Agenda
 
 
 
-1. **Concepts & Differences** - Models, Editors, Agents, MCP
+1. **Concepts** - Models, MCP (3-4 min)
 
-2. **Cursor Overview** - What it is and why it matters
+2. **Cursor** - What it is and why it matters (2-3 min)
 
-3. **My Workflow** - How I use Cursor
+3. **Workflow** - How I use Cursor (3-4 min)
 
-4. **MCP in Practice** - Local vs remote, security, real tools
+4. **MCP Examples** - PDFs & Databases (3-4 min)
 
-5. **ADR & Conventional Commits** - Documentation & standards
-
+5. **ADR & Commits** - Documentation & standards (1-2 min)
 
 
 
 
 ---
-
-
 
 # 1. Concepts & Differences
 
 
 
 
-
 ---
-
-
 
 ## High-Level Overview
 
@@ -81,10 +217,7 @@ This talk is really about how Cursor glues those pieces together so the model ca
 
 
 
-
 ---
-
-
 
 ## Models (LLMs)
 
@@ -99,58 +232,7 @@ LLMs by themselves are **"stateless calculators on text"**: given a prompt, they
 
 
 
-
 ---
-
-
-
-## Tools (browser, editor, APIs)
-
-
-
-In modern AI systems, **"tools"** are external operations the model can call, like "browse the web", "run Python", "query a database", "edit this file", or "send an email".
-
-
-
-A browser or editor becomes a tool when exposed via an API or function schema the model can invoke; the model doesn't "open Chrome" but calls a structured `search_web` or `edit_file` tool and gets back results it can read as text.
-
-
-
-
-
----
-
-
-
-## Agents
-
-
-
-An **AI agent** is software that uses one or more models plus tools, state, and logic to autonomously work toward goals (e.g., "triage support tickets", "refactor this codebase", "book travel").
-
-
-
-Compared with a bare LLM, an agent usually adds:
-
-
-
-- **Memory** (short- and sometimes long‑term state)
-
-- **Planning** (breaking tasks into steps, prompt chaining)
-
-- **Tool use** (deciding which tools to call and in what order)
-
-
-
-so it can loop, observe results, and iterate instead of just answering once.
-
-
-
-
-
----
-
-
 
 ## MCP (Model Context Protocol)
 
@@ -162,8 +244,6 @@ so it can loop, observe results, and iterate instead of just answering once.
 
 **Core ideas:**
 
-
-
 - **MCP servers**: backend services that offer MCP tools (callable actions) and resources (read‑only context like docs or DB views).
 
 - **MCP clients/hosts**: apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover and use those tools/resources in a standardized way.
@@ -172,45 +252,20 @@ so it can loop, observe results, and iterate instead of just answering once.
 
 This gives a consistent, secure way for agents/LLMs to access external systems without bespoke integration each time.
 
+<!-- skip if short on time -->
+<!-- Note: Mention RAG and prompt chaining verbally when discussing MCP examples -->
 
 
 
 
 ---
-
-
-
-## Other Key AI Concepts
-
-
-
-**Retrieval-augmented generation (RAG):** Before asking the model to answer, the system searches a knowledge base or index, retrieves relevant documents, and injects them into the prompt so answers are grounded in up‑to‑date or proprietary data.
-
-
-
-**Prompt chaining / workflows:** Instead of one big prompt, complex tasks are decomposed into a series of LLM calls where each step consumes and transforms the previous step's output, often orchestrated by an agent framework.
-
-
-
-**Memory and context:** Systems often distinguish ephemeral context (the current conversation), short‑term task memory (what this agent is doing in this run), and long‑term memory (user profile, project knowledge) that can be retrieved via RAG or protocols like MCP.
-
-
-
-
-
----
-
-
 
 # 2. Cursor Overview
 
 
 
 
-
 ---
-
-
 
 ## Cursor in One Sentence
 
@@ -221,119 +276,94 @@ This gives a consistent, secure way for agents/LLMs to access external systems w
 
 
 
-
 ---
 
-
-
-## Core Pieces (Dev Mental Model)
-
-
-
-- **Editor shell** – VS Code UX, extensions, LSPs, terminals, git, etc.  
-
-- **Model runner** – Your chosen LLMs (cloud or local) + long-context orchestration.  
-
-- **Project graph** – Internal index over files/symbols for "repo‑aware" reasoning.  
-
-- **Agent runtime** – Multi-step plans, file edits, command execution, review diffs.  
-
-- **MCP client** – Pluggable tools (PDF, Postgres, APIs, custom) exposed as structured actions.
+## What Makes Cursor Different
 
 
 
-
-
----
-
-
-
-## Cursor vs Traditional Tools
-
-
-
-**Traditional:**
-
-```text
-
-You → Write code → Test → Commit
-
-```
+**Traditional AI coding assistants:**
+- Suggest code snippets
+- Require copy-paste
+- No context of your full codebase
+- Can't execute or test
 
 
 
-**With Cursor:**
-
-```text
-
-You → Describe task → AI agent executes → Review → Commit
-
-```
-
-
-
-**Faster iteration, fewer errors, consistent patterns**
-
+**Cursor:**
+- **Executes** multi-step plans
+- **Understands** your entire repo (project graph)
+- **Uses tools** via MCP (databases, PDFs, APIs)
+- **Runs tests** and shows you diffs before committing
 
 
 
 
 ---
 
+## How to Think About Cursor
 
+
+
+**Core pieces:**
+
+- **Editor shell** – VS Code UX, extensions, LSPs, terminals, git
+
+- **Model runner** – Your chosen LLMs (cloud or local) + long-context orchestration
+
+- **Project graph** – Internal index over files/symbols for "repo‑aware" reasoning
+
+- **Agent runtime** – Multi-step plans, file edits, command execution, review diffs
+
+- **MCP client** – Pluggable tools (PDF, Postgres, APIs, custom) exposed as structured actions
+
+
+
+Think of it as: **"AI pair programmer that actually runs in your editor"**
+
+
+
+
+---
 
 # 3. My Workflow
 
 
 
 
-
 ---
-
-
 
 ## Repository Structure
 
 
 
 ```text
-
 cursor-demo/
-
 ├── .cursor/rules/          # Rule definitions
-
 │   ├── 010-workflow.mdc
-
 │   ├── 011-conventional-commits.mdc
-
 │   └── ...
-
 ├── docs/
-
 │   ├── workflow-guide.md   # Demo script
-
 │   ├── examples/           # Sample assets
-
 │   └── templates/          # ADR, commits
-
 └── README.md
-
 ```
 
+
+
+Rules are markdown files that guide the agent's behavior automatically.
 
 
 
 
 ---
 
-
-
 ## Rule System
 
 
 
 **Always-on rules:**
-
 - Workflow guidelines
 - Codebase structure
 - General principles
@@ -341,29 +371,34 @@ cursor-demo/
 
 
 **On-demand rules:**
-
 - Conventional commits (when committing)
 - Testing (when writing tests)
 - Bug handling (when needed)
 
 
+
+The agent reads these rules and applies them without you having to repeat instructions.
+
+
+
+
 ---
-
-
 
 ## Workflow Example
 
 
 
-1. **Load rules** - "Act as senior full-stack dev"
+**End-to-end story: "Add usage-based billing to an existing monolith"**
 
-2. **Describe task** - "Add feature X"
 
-3. **AI agent executes** - Reads files, writes code, runs tests
 
-4. **Review changes** - Check diffs
+1. **Describe task** - "Add feature X" in natural language
 
-5. **Commit** - Uses conventional commit format
+2. **AI agent executes** - Reads files, understands existing billing code, writes new code, runs tests
+
+3. **Review changes** - Check diffs, agent explains what it did
+
+4. **Commit** - Agent generates conventional commit message automatically
 
 
 
@@ -372,228 +407,55 @@ All of this runs "inside" your editor, with MCP tools providing safe access to e
 
 
 
-
 ---
-
-
 
 # 4. MCP in Practice
 
 
 
 
-
 ---
 
-
-
-## MCP Architecture in Cursor
-
-
-
-When you enable MCP in Cursor:
+## MCP in Cursor: Two Killer Uses
 
 
 
-- Cursor acts as the **MCP client/host**.
+**PDFs as queryable data**
 
-- It launches or connects to configured **MCP servers** (local or remote).
+- MCP PDF server turns `docs/*.pdf` into structured text the agent can search and summarise.
 
-- The LLM never talks directly to the servers; Cursor mediates all tool calls.
+- You ask: "Compare the requirements in RFP A vs B"; Cursor calls MCP, gets content, and diffs them for you.
 
 
 
-This means you can swap models (Anthropic, OpenAI, local) without changing how tools are exposed, and you can swap tools without changing prompts.
+**Postgres as a first‑class tool**
 
+- MCP Postgres server exposes `schema`, `runQuery`, `suggestIndexes` as tools.
+
+- You ask: "Find slow queries and propose indexes"; the agent inspects schema + stats and drafts migrations.
 
 
 
 
 ---
 
-
-
-## Local vs Remote MCP Servers
-
-
-
-**Local MCP servers:**
-
-
-
-- Run on your machine (often as child processes of Cursor).
-
-- Great for: local files, git, personal scripts, dev DBs on localhost.
-
-- Data stays on your box unless the server itself calls out.
-
-
-
-**Remote MCP servers:**
-
-
-
-- Run in your infra or a vendor's cloud, accessed over HTTP/SSE.
-
-- Great for: shared production DBs, SaaS APIs, team-wide tools.
-
-- Use auth (API keys, OAuth, SSO) and network controls like any other service.
-
-
-
-
-
----
-
-
-
-## Security & Data Flow
-
-
-
-**Key points you can tell a CTO:**
-
-
-
-- The **MCP server** decides what it can access (files, DBs, APIs) and how it handles credentials.
-
-- Cursor only sees **structured results** from tools and can choose what to send onward to the LLM.
-
-- For sensitive data you can:
-
-  - Keep servers local or on a private network.
-
-  - Restrict tools to read-only / narrow scopes.
-
-  - Use a local LLM so nothing leaves your environment.
-
-
-
-MCP gives you a standard hook point for policies, logging, and least-privilege access around AI.
-
-
-
-
-
----
-
-
-
-## What is MCP? (Recap)
-
-
-
-**Model Context Protocol** - Extends AI with external tools
-
-
-
-**Common MCP Servers:**
-
-- **PDF readers** - Document processing
-
-- **Database connectors** - PostgreSQL, MongoDB, etc.
-
-- **API clients** - External API integrations
-
-- **File systems** - Advanced file operations
-
-- **Sequential thinking** - Task decomposition
-
-- **Custom tools** - Your own integrations
-
-
-
-**Makes AI more powerful by extending capabilities**
-
-
-
-
-
----
-
-
-
-## PDF Reader MCP: @sylphx/pdf-reader-mcp
-
-
-
-**Real implementation:**
-
-- Production-ready MCP server
-
-- 5–10x faster parallel processing
-
-- 94%+ test coverage
-
-- Y-coordinate content ordering
-
-
-
-**Installation:**
-
-```bash
-
-npm install -D @sylphx/pdf-reader-mcp
-
-```
-
-
-
-**Cursor Configuration:**
-
-```json
-
-{
-
-  "mcpServers": {
-
-    "pdf-reader": {
-
-      "command": "npx",
-
-      "args": ["-y", "@sylphx/pdf-reader-mcp"]
-
-    }
-
-  }
-
-}
-
-```
-
-
-
-
-
----
-
-
-
-## PDF Reader MCP: Usage
+## PDF Reader MCP: What Actually Happens
 
 
 
 **Example prompt:**
-
 ```text
-
 "Read and summarize the key points from 
-
 docs/examples/demo-brief.pdf"
-
 ```
 
 
 
 **What happens:**
-
-1. Cursor (MCP client) calls the `pdf-reader` tool.
-
-2. MCP server extracts text from the PDF (parallel processing).
-
-3. Server returns structured content (pages, sections).
-
-4. Agent summarizes and answers questions on top of that.
+1. Cursor (MCP client) calls the `pdf-reader` tool
+2. MCP server extracts text from the PDF (parallel processing)
+3. Server returns structured content (pages, sections)
+4. Agent summarizes and answers questions on top of that
 
 
 
@@ -602,546 +464,78 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 
 
-
 ---
 
-
-
-## PDF Example: Real Output
-
-
-
-**Input:** `docs/examples/demo-brief.pdf` (Resume)
-
-
-
-**MCP extracts:**
-
-- Profile: Frontend-focused Senior Software Engineer
-
-- Skills: React, TypeScript, Node.js, AWS, etc.
-
-- Experience: 10+ years, multiple companies
-
-- Education: Master's in Informatics Engineering
-
-
-
-**Agent can then:**
-
-- Summarize key points
-
-- Answer specific questions
-
-- Extract requirements
-
-- Generate insights
-
-
-
-No manual reading or copy-paste required.
-
-
-
-
-
----
-
-
-
-## PostgreSQL Database MCP: mcp-postgres
-
-
-
-**Real implementation:**
-
-- Production-ready MCP server for PostgreSQL
-
-- Schema exploration and query execution
-
-- Query optimization suggestions
-
-- Type-safe database operations
-
-
-
-**Installation:**
-
-```bash
-
-npm install -D mcp-postgres
-
-```
-
-
-
-**Cursor Configuration:**
-
-```json
-
-{
-
-  "mcpServers": {
-
-    "postgres": {
-
-      "command": "npx",
-
-      "args": ["-y", "mcp-postgres@latest"],
-
-      "env": {
-
-        "DB_HOST": "localhost",
-
-        "DB_PORT": "5432",
-
-        "DB_USER": "demo_user",
-
-        "DB_PASSWORD": "demo_password",
-
-        "DB_NAME": "cursor_demo"
-
-      }
-
-    }
-
-  }
-
-}
-
-```
-
-
-
-
-
----
-
-
-
-## PostgreSQL MCP: Example Database
-
-
-
-**Sample e-commerce database:**
-
-- `users` - Customer information
-
-- `products` - Product catalog
-
-- `orders` - Customer orders
-
-- `order_items` - Order line items
-
-
-
-**Quick Setup:**
-
-```bash
-
-cd docs/examples/database
-
-./setup.sh
-
-```
-
-
-
-**Setup files included:**
-
-- `docs/examples/database/schema.sql` - Database schema
-
-- `docs/examples/database/seed.sql` - Sample data
-
-- `docs/examples/database/setup.sh` - Automated setup script
-
-
-
-
-
----
-
-
-
-## PostgreSQL MCP: Practical Queries
+## PostgreSQL MCP: What Actually Happens
 
 
 
 **Example prompts:**
-
 ```text
-
 "Show me the schema for the cursor_demo database"
-
-"List all tables and their columns"
-
 "Find all orders for user alice@example.com"
-
 "Suggest indexes to optimize query performance"
-
 ```
 
 
 
-**Benefits:**
+**What happens:**
+1. Agent calls MCP Postgres tools (`get_schema`, `query_data`)
+2. Server executes queries safely (read-only by default)
+3. Results come back as structured data
+4. Agent uses this to generate code, migrations, or insights
 
-- Schema-aware code generation
 
-- Query optimization suggestions
 
-- Direct database exploration from Cursor
-
-- Type-safe database operations
-
+**Benefits:** Schema-aware code generation, query optimization, direct database exploration from Cursor.
 
 
 
 
 ---
 
+<!-- skip if short on time -->
 
-
-## Sequential Thinking MCP
-
-
-
-**Real implementation:**
-
-- Official MCP server from Model Context Protocol
-
-- Forces structured problem-solving
-
-- Breaks complex tasks into steps
+## Sequential Thinking MCP (Optional)
 
 
 
-**Installation:**
+- Forces the agent to write a step‑by‑step plan before touching code.
 
-```bash
+- Great for multi‑system changes: auth, payments, data pipelines.
 
-npx -y @modelcontextprotocol/server-sequential-thinking
-
-```
-
-
-
-**Cursor Configuration:**
-
-```json
-
-{
-
-  "mcpServers": {
-
-    "sequential-thinking": {
-
-      "command": "npx",
-
-      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
-
-    }
-
-  }
-
-}
-
-```
-
+- In practice: fewer "hallucinated" big‑bang edits, more reviewable, incremental steps.
 
 
 
 
 ---
-
-
-
-## Sequential Thinking: Why It Matters
-
-
-
-**Use case:** Breaking down complex tasks
-
-
-
-**Problem it solves:**
-
-- Complex integrations require step-by-step planning.
-
-- Agents can get overwhelmed with large tasks.
-
-- Need structured thinking for intricate problems.
-
-
-
-**How it works:**
-
-- Forces AI to break tasks into manageable steps.
-
-- Creates a thinking chain before execution.
-
-- Ensures logical progression.
-
-- Prevents skipping critical steps.
-
-
-
-
-
----
-
-
-
-## Sequential Thinking: Example
-
-
-
-```text
-
-Task: "Integrate payment API with user management"
-
-
-
-Sequential Thinking breaks it down:
-
-1. Analyze payment API documentation
-
-2. Review user management schema
-
-3. Design data flow between systems
-
-4. Implement authentication layer
-
-5. Create transaction logging
-
-6. Add error handling
-
-7. Write integration tests
-
-```
-
-
-
-This is the kind of behaviour you *want* from an "AI pair‑programmer" instead of one-shot code dumps.
-
-
-
-
-
----
-
-
 
 # 5. ADR & Conventional Commits
 
 
 
 
-
 ---
 
-
-
-## Architecture Decision Records (ADR)
-
-
-
-**Template:** `docs/templates/adr-template.md`
+## ADRs & Conventional Commits (on Autopilot)
 
 
 
-```text
-
-- Status: Accepted
-
-- Date: 2025-01-XX
-
-- Context: Problem description
-
-- Decision: Chosen approach
-
-- Consequences: Trade-offs
-
-```
+**ADRs** – Cursor pulls context (code, DB, discussion) and drafts Architecture Decision Records into a template; you review and tweak.
 
 
 
-With MCP + Cursor, the agent can pull context (code, DB schemas, discussion snippets) and draft ADRs that you then quickly review.
+**Conventional commits** – Rules + agent generate consistent `feat/fix/docs` messages from a natural language summary of the change.
 
+
+
+**Result:** decisions and history stay structured without extra effort from the team.
 
 
 
 
 ---
-
-
-
-## ADR Example
-
-
-
-**Prompt:**
-
-```text
-
-"Fill the ADR template to record the decision 
-
-to use PostgreSQL for the demo database"
-
-```
-
-
-
-**Result:** Complete ADR file with:
-
-- Context from discussion
-
-- Decision rationale
-
-- Consequences documented
-
-
-
-Decisions are captured automatically, in the repo, not lost in Slack.
-
-
-
-
-
----
-
-
-
-## Conventional Commits
-
-
-
-**Format:**
-
-```text
-
-<type>[scope]: <description>
-
-
-
-[optional body]
-
-[optional footer]
-
-```
-
-
-
-**Types:** `feat`, `fix`, `docs`, `chore`, etc.
-
-
-
-Cursor's rules + agent mean you get consistent commit messages without thinking about the exact syntax every time.
-
-
-
-
-
----
-
-
-
-## Commit Example
-
-
-
-**Prompt:**
-
-```text
-
-"Give me a conventional commit message 
-
-summarizing the database schema changes"
-
-```
-
-
-
-**Output:**
-
-```text
-
-feat(database): add order_items table with foreign keys
-
-
-
-- Add order_items table to support order line items
-
-- Create foreign key relationships to orders and products
-
-- Add indexes for query performance
-
-```
-
-
-
-Consistent, semantic, automated.
-
-
-
-
-
----
-
-
-
-# Benefits Summary
-
-
-
-
-
----
-
-
-
-## Why This Matters
-
-
-
-✅ **Faster development** - Less boilerplate  
-
-✅ **Consistent code** - Rules enforced  
-
-✅ **Better docs** - ADRs auto-generated  
-
-✅ **Type safety** - TypeScript and validation  
-
-✅ **Less context switching** - Everything in one place
-
-
-
-
-
----
-
-
-
-## Key Takeaways
-
-
-
-1. **Agent model** = AI that executes, not just suggests  
-
-2. **Rules** = Your team's knowledge, automated  
-
-3. **MCP** = Safe, standard way to extend AI with any tool  
-
-4. **Workflow** = Describe, review, commit  
-
-5. **Standards** = ADRs and commits, automated
-
-
-
-
-
----
-
-
 
 <!-- _class: lead -->
 
@@ -1150,13 +544,10 @@ Consistent, semantic, automated.
 
 
 **Demo repository:**  
-
 `github.com/yourusername/cursor-demo`
 
 
 
 **Resources:**
-
 - Cursor: cursor.sh
-
 - MCP: modelcontextprotocol.io
