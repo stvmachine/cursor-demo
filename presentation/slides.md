@@ -16,10 +16,10 @@ footer: '© 2025'
 
 # Agenda
 
-1. **Concepts & Differences** - Agent Model, Editor, ChatGPT
+1. **Concepts & Differences** - Models, Editors, Agents, MCP
 2. **Cursor Overview** - What it is and why it matters
 3. **My Workflow** - How I use Cursor/Cline
-4. **MCP Example: PDF Reader** - Working with documents
+4. **MCP Examples** - PDF Reader, Database Inspector, Sequential Thinking
 5. **MCP Example: Swagger/OpenAPI** - API integration
 6. **ADR & Conventional Commits** - Documentation & standards
 
@@ -188,16 +188,11 @@ Agent → Model → Tool Calls → Execution → Results → Model → Next Acti
 Agent → MCP Client → MCP Server → External Tool → Results
 ```
 
-**Examples:**
-- PDF reader MCP - Read and parse PDFs
-- Database MCP - Query databases
-- API MCP - Call external APIs
-- File system MCP - Advanced file operations
-
 **Why it matters:**
 - Agents are only as powerful as their tools
 - MCP standardizes tool integration
 - Enables composable, extensible agents
+- Extends AI capabilities beyond text generation
 
 ---
 
@@ -332,7 +327,7 @@ cursor-cline-demo/
 
 ---
 
-# 4. MCP Example: PDF Reader
+# 4. MCP Examples: Real-World Tools
 
 ---
 
@@ -340,13 +335,15 @@ cursor-cline-demo/
 
 **Model Context Protocol** - Extends AI with external tools
 
-- PDF readers
-- Database connectors
-- API clients
-- File systems
-- Custom tools
+**Common MCP Servers:**
+- **PDF readers** - Document processing
+- **Database connectors** - PostgreSQL, MongoDB, etc.
+- **API clients** - Swagger/OpenAPI integration
+- **File systems** - Advanced file operations
+- **Sequential thinking** - Task decomposition
+- **Custom tools** - Your own integrations
 
-**Makes AI more powerful**
+**Makes AI more powerful by extending capabilities**
 
 ---
 
@@ -417,6 +414,130 @@ docs/examples/demo-brief.pdf"
 - Generate insights
 
 **No manual reading or copy-paste required**
+
+---
+
+## PostgreSQL Database MCP: mcp-postgres
+
+**Real implementation:**
+- Production-ready MCP server for PostgreSQL
+- Schema exploration and query execution
+- Query optimization suggestions
+- Type-safe database operations
+
+**Installation:**
+```bash
+npm install -D mcp-postgres
+```
+
+**Cursor Configuration:**
+```json
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "mcp-postgres@latest"],
+      "env": {
+        "DB_HOST": "localhost",
+        "DB_PORT": "5432",
+        "DB_USER": "demo_user",
+        "DB_PASSWORD": "demo_password",
+        "DB_NAME": "cursor_demo"
+      }
+    }
+  }
+}
+```
+
+---
+
+## PostgreSQL MCP: Example Database
+
+**Sample e-commerce database:**
+- `users` - Customer information
+- `products` - Product catalog
+- `orders` - Customer orders
+- `order_items` - Order line items
+
+**Quick Setup:**
+```bash
+cd docs/examples/database
+./setup.sh
+```
+
+**Setup files included:**
+- `docs/examples/database/schema.sql` - Database schema
+- `docs/examples/database/seed.sql` - Sample data
+- `docs/examples/database/setup.sh` - Automated setup script
+
+**Example queries:**
+```
+"Show me the schema for the cursor_demo database"
+"List all tables and their columns"
+"Find all orders for user alice@example.com"
+"Suggest indexes to optimize query performance"
+```
+
+**Benefits:**
+- Schema-aware code generation
+- Query optimization suggestions
+- Direct database exploration from Cursor
+- Type-safe database operations
+
+---
+
+## Sequential Thinking MCP
+
+**Real implementation:**
+- Official MCP server from Model Context Protocol
+- Forces structured problem-solving
+- Breaks complex tasks into steps
+
+**Installation:**
+```bash
+npx -y @modelcontextprotocol/server-sequential-thinking
+```
+
+**Cursor Configuration:**
+```json
+{
+  "mcpServers": {
+    "sequential-thinking": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+    }
+  }
+}
+```
+
+**Use case:** Breaking down complex tasks
+
+**Problem it solves:**
+- Complex integrations require step-by-step planning
+- Agents can get overwhelmed with large tasks
+- Need structured thinking for intricate problems
+
+**How it works:**
+- Forces AI to break tasks into manageable steps
+- Creates a thinking chain before execution
+- Ensures logical progression
+- Prevents skipping critical steps
+
+**Example:**
+```
+Task: "Integrate payment API with user management"
+
+Sequential Thinking breaks it down:
+1. Analyze payment API documentation
+2. Review user management schema
+3. Design data flow between systems
+4. Implement authentication layer
+5. Create transaction logging
+6. Add error handling
+7. Write integration tests
+```
+
+**Why it's essential:** Prevents rushed implementations
 
 ---
 
