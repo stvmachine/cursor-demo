@@ -1,0 +1,32 @@
+# Build outputs
+dist/
+*.html
+*.pdf
+*.pptx
+
+# Node.js
+node_modules/
+package-lock.json
+yarn.lock
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+

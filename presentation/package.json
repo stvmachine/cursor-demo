@@ -1,0 +1,21 @@
+{
+  "name": "cursor-cline-presentation",
+  "version": "1.0.0",
+  "description": "Marp presentation about Cursor & Cline",
+  "scripts": {
+    "start": "marp slides.md --server",
+    "build:html": "marp slides.md --html -o dist/slides.html",
+    "build:pdf": "marp slides.md --pdf -o dist/slides.pdf",
+    "build": "npm run build:html && npm run build:pdf"
+  },
+  "keywords": [
+    "marp",
+    "presentation",
+    "cursor",
+    "cline"
+  ],
+  "devDependencies": {
+    "@marp-team/marp-cli": "^3.4.0"
+  }
+}
+
