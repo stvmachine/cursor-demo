@@ -20,8 +20,7 @@ footer: '© 2025'
 2. **Cursor Overview** - What it is and why it matters
 3. **My Workflow** - How I use Cursor/Cline
 4. **MCP Examples** - PDF Reader, Database Inspector, Sequential Thinking
-5. **MCP Example: Swagger/OpenAPI** - API integration
-6. **ADR & Conventional Commits** - Documentation & standards
+5. **ADR & Conventional Commits** - Documentation & standards
 
 ---
 
@@ -338,7 +337,7 @@ cursor-cline-demo/
 **Common MCP Servers:**
 - **PDF readers** - Document processing
 - **Database connectors** - PostgreSQL, MongoDB, etc.
-- **API clients** - Swagger/OpenAPI integration
+- **API clients** - External API integrations
 - **File systems** - Advanced file operations
 - **Sequential thinking** - Task decomposition
 - **Custom tools** - Your own integrations
@@ -541,64 +540,7 @@ Sequential Thinking breaks it down:
 
 ---
 
-# 5. MCP Example: Swagger/OpenAPI
-
----
-
-## OpenAPI Integration
-
-**Use case:** Generate API clients from specs
-
-**Example:**
-```yaml
-# docs/examples/sample-openapi.yaml
-paths:
-  /projects:
-    get:
-      summary: List projects
-    post:
-      summary: Create project
-```
-
----
-
-## Swagger MCP Workflow
-
-**Prompt:**
-```
-"From docs/examples/sample-openapi.yaml, 
-generate a TypeScript fetch wrapper for /projects"
-```
-
-**Cline:**
-1. Reads OpenAPI spec
-2. Understands endpoints
-3. Generates typed client
-4. Follows your code style
-
----
-
-## Generated Code Example
-
-```typescript
-// Auto-generated from OpenAPI spec
-export async function listProjects(): Promise<Project[]> {
-  const response = await fetch('https://api.example.com/projects');
-  return response.json();
-}
-
-export async function createProject(
-  data: NewProject
-): Promise<Project> {
-  // Implementation follows spec
-}
-```
-
-**Type-safe, spec-compliant, ready to use**
-
----
-
-# 6. ADR & Conventional Commits
+# 5. ADR & Conventional Commits
 
 ---
 
@@ -663,7 +605,7 @@ summarizing the wrapper addition"
 ```
 feat(api): add TypeScript client for /projects
 
-Generated from OpenAPI spec with type safety
+Generated with type safety
 ```
 
 **Consistent, semantic, automated**
@@ -679,7 +621,7 @@ Generated from OpenAPI spec with type safety
 ✅ **Faster development** - Less boilerplate
 ✅ **Consistent code** - Rules enforced
 ✅ **Better docs** - ADRs auto-generated
-✅ **Type safety** - From OpenAPI specs
+✅ **Type safety** - TypeScript and validation
 ✅ **Less context switching** - Everything in one place
 
 ---

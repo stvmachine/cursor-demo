@@ -1,6 +1,6 @@
 # Cursor/Cline Demo Script
 
-A short, repeatable flow to show how Cursor/Cline use rules, PDFs, and Swagger/OpenAPI.
+A short, repeatable flow to show how Cursor/Cline use rules, PDFs, and databases.
 
 ## Pre-demo (2 minutes)
 - Open `.cursor/rules/README.md` and point out always-on vs on-demand rules.
@@ -15,16 +15,16 @@ A short, repeatable flow to show how Cursor/Cline use rules, PDFs, and Swagger/O
    - Prompt: “Summarize the key points from `docs/examples/demo-brief.pdf`.”
    - Follow-up: “Draft 3 bullet requirements based on the PDF.”
 
-3) **Swagger/OpenAPI usage**
-   - Prompt: “From `docs/examples/sample-openapi.yaml`, list the endpoints and sample payloads.”
-   - Follow-up: “Generate a TypeScript fetch wrapper for `/projects` using that spec.”
+3) **Database exploration**
+   - Prompt: "Show me the schema for the cursor_demo database."
+   - Follow-up: "Find all orders for user alice@example.com."
 
 4) **Decision capture (ADR)**
    - Create a new file in `docs/decisions/` from `docs/templates/adr-template.md`.
    - Prompt: “Fill the ADR template to record the choice to expose `/projects` with POST/GET.”
 
 5) **Conventional commit prep**
-   - Prompt: “Give me a conventional commit message summarizing the wrapper addition.”
+   - Prompt: "Give me a conventional commit message summarizing the database query changes."
    - Mention `docs/templates/conventional-commits.md`.
 
 6) **Wrap-up**
