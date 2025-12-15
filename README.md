@@ -6,7 +6,7 @@ A lightweight workspace to demo how Cursor/Cline can use local rules plus extern
 - `.cursor/rules/` — demo rule set (copied from a real project) + README
 - `docs/workflow-guide.md` — step-by-step script for the live demo
 - `docs/mcp-setup.md` — MCP server configuration guide
-- `docs/examples/` — sample assets (PDF, OpenAPI, images, database)
+- `docs/examples/` — sample assets (PDF, OpenAPI, database)
   - `database/` — PostgreSQL example database with setup scripts
 - `docs/templates/` — ADR skeleton and commit cheat sheet
 - `docs/decisions/` — saved ADRs used in the demo
