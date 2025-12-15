@@ -208,23 +208,11 @@ This gives a consistent, secure way for agents/LLMs to access external systems w
 
 
 
-## What is Cursor?
+## Cursor in One Sentence
 
 
 
-**Cursor = VS Code + AI Agent**
-
-
-
-- Full-featured code editor
-
-- Built-in AI chat
-
-- **AI agent** for autonomous tasks
-
-- Local rules system (`.cursor/rules/`)
-
-- MCP (Model Context Protocol) support
+**Cursor is a VS Code fork that bakes an agent, a code search/index layer, and MCP into the editor so you can treat your codebase + infra as a programmable environment from chat.**
 
 
 
@@ -234,19 +222,19 @@ This gives a consistent, secure way for agents/LLMs to access external systems w
 
 
 
-## Key Features
+## Core Pieces (Dev Mental Model)
 
 
 
-✅ **Codebase-aware AI** - Understands your entire project  
+- **Editor shell** – VS Code UX, extensions, LSPs, terminals, git, etc.  
 
-✅ **Rule-driven** - Follows your team's conventions  
+- **Model runner** – Your chosen LLMs (cloud or local) + long-context orchestration.  
 
-✅ **Tool execution** - Runs commands, edits files  
+- **Project graph** – Internal index over files/symbols for "repo‑aware" reasoning.  
 
-✅ **MCP integration** - Extends with external tools  
+- **Agent runtime** – Multi-step plans, file edits, command execution, review diffs.  
 
-✅ **Privacy options** - Can use local models (Ollama)
+- **MCP client** – Pluggable tools (PDF, Postgres, APIs, custom) exposed as structured actions.
 
 
 
@@ -306,7 +294,7 @@ You → Describe task → AI agent executes → Review → Commit
 
 ```text
 
-cursor-cline-demo/
+cursor-demo/
 
 ├── .cursor/rules/          # Rule definitions
 
@@ -343,9 +331,7 @@ cursor-cline-demo/
 **Always-on rules:**
 
 - Workflow guidelines
-
 - Codebase structure
-
 - General principles
 
 
@@ -353,23 +339,8 @@ cursor-cline-demo/
 **On-demand rules:**
 
 - Conventional commits (when committing)
-
 - Testing (when writing tests)
-
 - Bug handling (when needed)
-
-
-
-**Explicit loading:**
-
-```text
-
-"Load 011-conventional-commits.mdc"
-
-```
-
-
-
 
 
 ---
@@ -1176,7 +1147,7 @@ Consistent, semantic, automated.
 
 **Demo repository:**  
 
-`github.com/yourusername/cursor-cline-demo`
+`github.com/yourusername/cursor-demo`
 
 
 
