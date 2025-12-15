@@ -12,6 +12,10 @@ footer: '© 2025'
 
 ---
 
+<style>
+@import 'theme.css';
+</style>
+
 
 
 <!-- _class: lead -->

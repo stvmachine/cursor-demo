@@ -1,0 +1,147 @@
+/* Custom Color Theme for Cursor Presentation */
+
+:root {
+  --primary: #6366f1;        /* Indigo - modern tech feel */
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --accent: #10b981;         /* Emerald green - success/action */
+  --accent-orange: #f59e0b;  /* Amber - highlights */
+  --accent-purple: #8b5cf6;  /* Purple - MCP/advanced features */
+  --bg-dark: #1e293b;        /* Dark slate - backgrounds */
+  --bg-light: #f8fafc;       /* Light slate - light backgrounds */
+  --text-primary: #0f172a;   /* Dark text */
+  --text-secondary: #475569; /* Medium text */
+  --code-bg: #1e293b;        /* Dark code blocks */
+  --code-text: #e2e8f0;      /* Light code text */
+  --border: #e2e8f0;         /* Borders */
+}
+
+section {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: var(--text-primary);
+}
+
+section.lead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+section.lead h1 {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+section.lead h2 {
+  color: rgba(255,255,255,0.9);
+}
+
+h1 {
+  color: var(--primary-dark);
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 0.5rem;
+}
+
+h2 {
+  color: var(--primary);
+}
+
+h3 {
+  color: var(--primary-dark);
+}
+
+strong {
+  color: var(--primary-dark);
+}
+
+code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+
+blockquote {
+  border-left: 4px solid var(--accent-purple);
+  background: rgba(139, 92, 246, 0.1);
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+ul li::marker {
+  color: var(--primary);
+}
+
+ol li::marker {
+  color: var(--primary);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+td {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Accent colors for special elements */
+mark {
+  background: var(--accent-orange);
+  color: var(--text-primary);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+/* Section dividers with gradient */
+section:not(.lead)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-purple) 100%);
+}
+
+/* Header and footer styling */
+header {
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+footer {
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* Special styling for agenda and lists */
+section ul li strong {
+  color: var(--accent);
+}
+
+/* Code block improvements */
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* Highlight important callouts */
+section p:has(strong:first-child) {
+  background: rgba(99, 102, 241, 0.1);
+  padding: 1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--primary);
+}
+
