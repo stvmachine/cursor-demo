@@ -296,6 +296,13 @@ section code {
 
 
 <!-- _class: lead -->
+<!-- 
+PRESENTER NOTES - Title Slide
+- Timing: 5-10 seconds
+- Speaking: "Welcome, I'm [name] and today I'll show you how Cursor transforms AI-assisted coding"
+- Pause for effect, let the title sink in
+- Transition: "Let's start with what makes this different"
+-->
 
 # Cursor
 
@@ -309,6 +316,13 @@ section code {
 
 
 ---
+<!-- 
+PRESENTER NOTES - Agenda
+- Timing: 10-15 seconds (can skip if short on time)
+- Speaking: "We'll cover 5 key areas: concepts, what Cursor is, my workflow, MCP examples, and documentation"
+- Alternative: Skip this slide and mention agenda verbally
+- For 5-min version: DELETE THIS SLIDE
+-->
 
 # Agenda
 
@@ -324,6 +338,12 @@ section code {
 
 
 ---
+<!-- 
+PRESENTER NOTES - Section Header
+- Timing: 3-5 seconds (transition only)
+- Speaking: "First, let's establish the mental model"
+- For 5-min version: DELETE THIS SLIDE
+-->
 
 # 1. Concepts & Differences
 
@@ -331,6 +351,14 @@ section code {
 
 
 ---
+<!-- 
+PRESENTER NOTES - High-Level Overview
+- Timing: 25-30 seconds
+- Speaking: "At a high level, we have models (the brain), tools (what it can use), agents (the orchestrator), and protocols like MCP (the wiring)"
+- Emphasize: "This talk is about how Cursor glues these together"
+- Key point: "Without hand-wiring every integration"
+- Transition: "Let's break down models first"
+-->
 
 ## High-Level Overview
 
@@ -345,6 +373,15 @@ This talk is really about how Cursor glues those pieces together so the model ca
 
 
 ---
+<!-- 
+PRESENTER NOTES - Models (LLMs)
+- Timing: 20-25 seconds
+- Speaking: "LLMs are neural networks trained on massive text datasets - they predict the next token"
+- Key phrase: "stateless calculators on text" - emphasize this
+- Important: "They can't hit APIs, browse, or remember unless wrapped"
+- This sets up why we need agents and tools
+- Transition: "Which brings us to MCP"
+-->
 
 ## Models (LLMs)
 
@@ -360,6 +397,15 @@ LLMs by themselves are **"stateless calculators on text"**: given a prompt, they
 
 
 ---
+<!-- 
+PRESENTER NOTES - MCP (Model Context Protocol)
+- Timing: 20-25 seconds
+- Speaking: "MCP is an open standard - think of it as the USB-C of AI tools"
+- Key concept: "Servers expose tools, clients consume them"
+- Mention: "Standardized way to connect - no bespoke integrations"
+- If time allows, mention: "RAG and prompt chaining happen here"
+- Transition: "Now let's see how Cursor uses this"
+-->
 
 ## MCP (Model Context Protocol)
 
@@ -380,6 +426,12 @@ apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover a
 
 
 ---
+<!-- 
+PRESENTER NOTES - Section Header
+- Timing: 3-5 seconds
+- Speaking: "So what is Cursor?"
+- For 5-min version: DELETE THIS SLIDE
+-->
 
 # 2. Cursor Overview
 
@@ -387,6 +439,14 @@ apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover a
 
 
 ---
+<!-- 
+PRESENTER NOTES - Cursor in One Sentence
+- Timing: 15-20 seconds
+- Speaking: Read the sentence slowly, emphasize key words: "VS Code fork", "bakes in", "programmable environment"
+- Key insight: "Your codebase becomes programmable from chat"
+- This is the core value proposition
+- Transition: "But what makes it different from other AI tools?"
+-->
 
 ## Cursor in One Sentence
 
@@ -398,6 +458,15 @@ apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover a
 
 
 ---
+<!-- 
+PRESENTER NOTES - What Makes Cursor Different
+- Timing: 30-35 seconds
+- Speaking: "Traditional assistants just suggest - you still do the work"
+- Contrast: "Cursor actually executes - it does the work"
+- Emphasize each bullet: Executes, Understands, Uses tools, Runs tests
+- Key differentiator: "It understands your entire repo, not just the file you're editing"
+- Transition: "Think of it as..."
+-->
 
 ## What Makes Cursor Different
 
@@ -421,6 +490,18 @@ apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover a
 
 
 ---
+<!-- 
+PRESENTER NOTES - How to Think About Cursor
+- Timing: 25-30 seconds
+- Speaking: "Think of it as an AI pair programmer that actually runs in your editor"
+- Go through each component quickly:
+  - Editor shell: "Familiar VS Code experience"
+  - Model runner: "Your choice of LLM, cloud or local"
+  - Project graph: "It knows your entire codebase structure"
+  - Agent runtime: "It plans, edits, executes, shows you diffs"
+  - MCP client: "Pluggable tools for databases, PDFs, APIs"
+- Transition: "Let me show you how I use it"
+-->
 
 ## How to Think About Cursor
 
@@ -434,6 +515,12 @@ apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover a
 
 
 ---
+<!-- 
+PRESENTER NOTES - Section Header
+- Timing: 3-5 seconds
+- Speaking: "Here's how I actually use it day-to-day"
+- For 5-min version: DELETE THIS SLIDE
+-->
 
 # 3. My Workflow
 
@@ -441,6 +528,14 @@ apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover a
 
 
 ---
+<!-- 
+PRESENTER NOTES - Repository Structure
+- Timing: 20-25 seconds
+- Speaking: "The key is the .cursor/rules directory - these are markdown files"
+- Point out: "Rules guide the agent automatically - no need to repeat instructions"
+- Mention: "They're version-controlled, shareable with your team"
+- Transition: "Let me show you the rule system"
+-->
 
 ## Repository Structure
 
@@ -467,6 +562,15 @@ Rules are markdown files that guide the agent's behavior automatically.
 
 
 ---
+<!-- 
+PRESENTER NOTES - Rule System
+- Timing: 20-25 seconds
+- Speaking: "Rules come in two types: always-on and on-demand"
+- Always-on: "These guide every interaction"
+- On-demand: "These activate contextually - like when you commit"
+- Key benefit: "No need to repeat instructions - the agent remembers"
+- Transition: "Here's a concrete example"
+-->
 
 ## Rule System
 
@@ -490,6 +594,18 @@ The agent reads these rules and applies them without you having to repeat instru
 
 
 ---
+<!-- 
+PRESENTER NOTES - Workflow Example
+- Timing: 35-40 seconds
+- Speaking: "Let me walk through a real example: adding usage-based billing"
+- Step 1: "I just describe it in natural language"
+- Step 2: "The agent reads my existing code, understands the patterns, writes new code, runs tests"
+- Step 3: "I review the diffs - the agent explains what it did"
+- Step 4: "It even generates the commit message using conventional commits"
+- Key point: "All inside the editor, with MCP providing safe access to databases and docs"
+- This is the "wow" moment - emphasize the end-to-end flow
+- Transition: "Now let's see MCP in action"
+-->
 
 ## Workflow Example
 
@@ -511,6 +627,12 @@ All of this runs "inside" your editor, with MCP tools providing safe access to e
 
 
 ---
+<!-- 
+PRESENTER NOTES - Section Header
+- Timing: 3-5 seconds
+- Speaking: "Now let's see MCP in practice"
+- For 5-min version: DELETE THIS SLIDE
+-->
 
 # 4. MCP in Practice
 
@@ -518,6 +640,15 @@ All of this runs "inside" your editor, with MCP tools providing safe access to e
 
 
 ---
+<!-- 
+PRESENTER NOTES - MCP: Two Killer Uses
+- Timing: 30-35 seconds
+- Speaking: "Two killer use cases for MCP in Cursor"
+- PDFs: "Turn PDFs into queryable data - ask questions about RFPs, specs, documentation"
+- Postgres: "Database becomes a first-class tool - ask for schema, queries, optimization suggestions"
+- Key benefit: "The agent can actually read your docs and query your DB"
+- Transition: "Let me show you what actually happens"
+-->
 
 ## MCP in Cursor: Two Killer Uses
 
@@ -531,6 +662,14 @@ All of this runs "inside" your editor, with MCP tools providing safe access to e
 
 
 ---
+<!-- 
+PRESENTER NOTES - PDF Reader MCP
+- Timing: 25-30 seconds
+- Speaking: "Here's what happens when you ask about a PDF"
+- Walk through the steps: "Cursor calls the tool, server extracts text, returns structured content, agent summarizes"
+- Key point: "You get chat over PDFs with guarantees - you know exactly what the tool did"
+- For 5-min version: This can be merged into previous slide or removed
+-->
 
 ## PDF Reader MCP: What Actually Happens
 
@@ -558,6 +697,15 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 
 ---
+<!-- 
+PRESENTER NOTES - PostgreSQL MCP
+- Timing: 25-30 seconds
+- Speaking: "Same idea with databases - you can query, explore, optimize"
+- Walk through examples: "Show schema, find data, suggest optimizations"
+- Emphasize safety: "Read-only by default - safe to explore"
+- Key benefit: "Schema-aware code generation - the agent knows your DB structure"
+- For 5-min version: This can be merged into previous slide or removed
+-->
 
 ## PostgreSQL MCP: What Actually Happens
 
@@ -586,6 +734,14 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 
 ---
+<!-- 
+PRESENTER NOTES - Sequential Thinking MCP (Optional)
+- Timing: 15-20 seconds (if time allows)
+- Speaking: "One more MCP tool worth mentioning: Sequential Thinking"
+- Key benefit: "Forces the agent to plan before executing - fewer big-bang mistakes"
+- Use case: "Great for complex multi-system changes"
+- For 5-min version: SKIP THIS SLIDE
+-->
 
 <!-- skip if short on time -->
 
@@ -601,6 +757,12 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 
 ---
+<!-- 
+PRESENTER NOTES - Section Header
+- Timing: 3-5 seconds
+- Speaking: "Finally, documentation and standards"
+- For 5-min version: DELETE THIS SLIDE
+-->
 
 # 5. ADR & Conventional Commits
 
@@ -608,6 +770,15 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 
 ---
+<!-- 
+PRESENTER NOTES - ADRs & Conventional Commits
+- Timing: 20-25 seconds
+- Speaking: "Documentation and standards happen automatically"
+- ADRs: "Cursor drafts Architecture Decision Records from context - you just review"
+- Commits: "Conventional commit messages generated automatically from your description"
+- Key benefit: "Structured decisions and history without extra effort"
+- For 5-min version: This can be condensed or removed
+-->
 
 ## ADRs & Conventional Commits (on Autopilot)
 
@@ -620,6 +791,14 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 **Result:** decisions and history stay structured without extra effort from the team.
 
 ---
+<!-- 
+PRESENTER NOTES - Questions Slide
+- Timing: 5 seconds (then Q&A)
+- Speaking: "Questions?"
+- Have demo ready if asked
+- Resources: cursor.sh, modelcontextprotocol.io
+- Demo repo: github.com/yourusername/cursor-demo
+-->
 
 <!-- _class: lead -->
 
