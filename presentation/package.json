@@ -15,7 +15,8 @@
     "cline"
   ],
   "devDependencies": {
-    "@marp-team/marp-cli": "^3.4.0"
+    "@marp-team/marp-cli": "^3.4.0",
+    "@playwright/test": "^1.57.0",
+    "playwright": "^1.57.0"
   }
 }
-

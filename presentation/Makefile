@@ -3,16 +3,10 @@
 # Default target
 help:
 	@echo "Available targets:"
-	@echo "  serve    - Run Go server (default: port 8080)"
 	@echo "  build    - Build HTML and PDF using Marp CLI"
 	@echo "  html     - Build HTML only"
 	@echo "  pdf      - Build PDF only"
 	@echo "  clean    - Remove build artifacts"
-
-# Run Go server
-serve:
-	@echo "Starting Go server..."
-	@go run server.go
 
 # Build all formats (requires Marp CLI)
 build: html pdf

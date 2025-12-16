@@ -34,11 +34,25 @@ footer: '© 2025'
 section {
   background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
   color: var(--text-primary);
+  padding: 70px 80px 70px 80px !important;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: 100%;
 }
 
 section.lead {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
+  padding: 70px 80px 70px 80px !important;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100%;
 }
 
 section.lead h1 {
@@ -47,7 +61,15 @@ section.lead h1 {
 }
 
 section.lead h2 {
-  color: rgba(255,255,255,0.9);
+  color: white;
+}
+
+section.lead p {
+  color: white;
+}
+
+section.lead strong {
+  color: white;
 }
 
 h1 {
@@ -128,17 +150,110 @@ section:not(.lead)::before {
   right: 0;
   height: 4px;
   background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--accent-purple) 100%);
+  z-index: 1;
 }
 
-/* Header and footer styling */
+/* Ensure content doesn't get cut off */
+section * {
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+/* Better spacing for lists and paragraphs */
+section ul, section ol {
+  margin: 0.3em 0;
+  padding-left: 1.5em;
+}
+
+section li {
+  margin: 0.2em 0;
+  line-height: 1.3;
+}
+
+section p {
+  margin: 0.3em 0;
+  line-height: 1.3;
+}
+
+/* Ensure content area accounts for header/footer */
+section > *:not(header):not(footer) {
+  margin-top: 0;
+  margin-bottom: 0.3em;
+}
+
+section > *:not(header):not(footer):last-child {
+  margin-bottom: 0;
+}
+
+/* Reduce spacing in lists */
+section ul p, section ol p {
+  margin: 0.2em 0;
+}
+
+/* Code blocks should scroll if needed */
+pre {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+/* Ensure headers don't overflow */
+h1 {
+  font-size: 2.5em;
+  margin-top: 0;
+  margin-bottom: 0.3em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.8em;
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+  line-height: 1.3;
+}
+
+/* Header and footer styling - ensure they don't overlap content */
 header {
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border);
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: auto;
+  min-height: 40px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  backdrop-filter: blur(4px);
+}
+
+section.lead header {
+  background: rgba(79, 70, 229, 0.95);
+  color: white;
 }
 
 footer {
   color: var(--text-secondary);
   border-top: 1px solid var(--border);
+  padding: 10px 20px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: auto;
+  min-height: 40px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+}
+
+section.lead footer {
+  background: rgba(79, 70, 229, 0.95);
+  color: white;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* Special styling for agenda and lists */
@@ -158,6 +273,23 @@ section p:has(strong:first-child) {
   padding: 1rem;
   border-radius: 6px;
   border-left: 4px solid var(--primary);
+  margin: 1em 0;
+}
+
+/* Ensure proper spacing for content areas */
+section > *:first-child {
+  margin-top: 0;
+}
+
+section > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Better text block handling */
+section blockquote,
+section pre,
+section code {
+  margin: 0.75em 0;
 }
 </style>
 
@@ -183,13 +315,9 @@ section p:has(strong:first-child) {
 
 
 1. **Concepts** - Models, MCP (3-4 min)
-
 2. **Cursor** - What it is and why it matters (2-3 min)
-
 3. **Workflow** - How I use Cursor (3-4 min)
-
 4. **MCP Examples** - PDFs & Databases (3-4 min)
-
 5. **ADR & Commits** - Documentation & standards (1-2 min)
 
 
@@ -209,7 +337,6 @@ section p:has(strong:first-child) {
 
 
 At a high level: a **model** (like an LLM) is the "brain", **tools** are things it can use (browser, editor, APIs), an **agent** is a system that decides when and how to use the model and tools to achieve goals, and **protocols like MCP** are standards for wiring these pieces together.
-
 
 
 This talk is really about how Cursor glues those pieces together so the model can safely touch your repo, databases, and docs without you hand‑wiring every integration.
@@ -240,22 +367,16 @@ LLMs by themselves are **"stateless calculators on text"**: given a prompt, they
 
 **MCP** is an open standard that defines how AI clients (agents, assistants, IDE plugins) can connect to "servers" that expose tools and resources (like APIs, databases, docs, internal services).
 
+**MCP servers** <-> **MCP clients/hosts**
 
-
-**Core ideas:**
-
-- **MCP servers**: backend services that offer MCP tools (callable actions) and resources (read‑only context like docs or DB views).
-
-- **MCP clients/hosts**: apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover and use those tools/resources in a standardized way.
-
-
-
-This gives a consistent, secure way for agents/LLMs to access external systems without bespoke integration each time.
 
 <!-- skip if short on time -->
-<!-- Note: Mention RAG and prompt chaining verbally when discussing MCP examples -->
-
-
+<!-- 
+- **MCP Server**: 
+backend services that offer MCP tools (callable actions) and resources (read‑only context like docs or DB views). 
+- **MCP clients/hosts**: 
+apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover and use those tools/resources in a standardized way.
+-->
 
 
 ---
@@ -303,25 +424,13 @@ This gives a consistent, secure way for agents/LLMs to access external systems w
 
 ## How to Think About Cursor
 
-
-
-**Core pieces:**
+**"AI pair programmer that actually runs in your editor"**
 
 - **Editor shell** – VS Code UX, extensions, LSPs, terminals, git
-
 - **Model runner** – Your chosen LLMs (cloud or local) + long-context orchestration
-
 - **Project graph** – Internal index over files/symbols for "repo‑aware" reasoning
-
 - **Agent runtime** – Multi-step plans, file edits, command execution, review diffs
-
 - **MCP client** – Pluggable tools (PDF, Postgres, APIs, custom) exposed as structured actions
-
-
-
-Think of it as: **"AI pair programmer that actually runs in your editor"**
-
-
 
 
 ---
@@ -369,12 +478,10 @@ Rules are markdown files that guide the agent's behavior automatically.
 - General principles
 
 
-
 **On-demand rules:**
 - Conventional commits (when committing)
 - Testing (when writing tests)
 - Bug handling (when needed)
-
 
 
 The agent reads these rules and applies them without you having to repeat instructions.
@@ -393,13 +500,9 @@ The agent reads these rules and applies them without you having to repeat instru
 
 
 1. **Describe task** - "Add feature X" in natural language
-
 2. **AI agent executes** - Reads files, understands existing billing code, writes new code, runs tests
-
 3. **Review changes** - Check diffs, agent explains what it did
-
 4. **Commit** - Agent generates conventional commit message automatically
-
 
 
 All of this runs "inside" your editor, with MCP tools providing safe access to extra context when needed.
@@ -418,20 +521,10 @@ All of this runs "inside" your editor, with MCP tools providing safe access to e
 
 ## MCP in Cursor: Two Killer Uses
 
-
-
 **PDFs as queryable data**
-
 - MCP PDF server turns `docs/*.pdf` into structured text the agent can search and summarise.
 
-- You ask: "Compare the requirements in RFP A vs B"; Cursor calls MCP, gets content, and diffs them for you.
-
-
-
 **Postgres as a first‑class tool**
-
-- MCP Postgres server exposes `schema`, `runQuery`, `suggestIndexes` as tools.
-
 - You ask: "Find slow queries and propose indexes"; the agent inspects schema + stats and drafts migrations.
 
 
@@ -501,9 +594,7 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 
 - Forces the agent to write a step‑by‑step plan before touching code.
-
 - Great for multi‑system changes: auth, payments, data pipelines.
-
 - In practice: fewer "hallucinated" big‑bang edits, more reviewable, incremental steps.
 
 
@@ -524,16 +615,9 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 **ADRs** – Cursor pulls context (code, DB, discussion) and drafts Architecture Decision Records into a template; you review and tweak.
 
-
-
 **Conventional commits** – Rules + agent generate consistent `feat/fix/docs` messages from a natural language summary of the change.
 
-
-
 **Result:** decisions and history stay structured without extra effort from the team.
-
-
-
 
 ---
 
@@ -545,7 +629,6 @@ You get "chat over PDFs" with strong guarantees about what the tool actually did
 
 **Demo repository:**  
 `github.com/yourusername/cursor-demo`
-
 
 
 **Resources:**
