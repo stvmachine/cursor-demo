@@ -1,4 +1,4 @@
-.PHONY: serve build pdf html help
+.PHONY: build pdf html help
 
 # Default target
 help:

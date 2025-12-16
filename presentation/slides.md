@@ -1,14 +1,9 @@
 ---
 
 marp: true
-
 theme: default
-
 paginate: true
-
 header: 'Cursor: AI-Powered Development'
-
-footer: '© 2025'
 
 ---
 
@@ -299,498 +294,276 @@ section code {
 <!-- 
 PRESENTER NOTES - Title Slide
 - Timing: 5-10 seconds
-- Speaking: "Welcome, I'm [name] and today I'll show you how Cursor transforms AI-assisted coding"
+- Speaking: "Welcome, I'm [name]. Today I'll show you how to turn your editor into an AI-powered agent runtime"
+- New subtitle emphasizes the key value prop: "agent runtime"
 - Pause for effect, let the title sink in
-- Transition: "Let's start with what makes this different"
+- Transition: "Let's start with the mental model"
 -->
 
 # Cursor
 
 ## AI-Powered Development
 
-
-
-**A practical guide to modern AI-assisted coding**
-
+**How to turn your editor into an AI-powered agent runtime**
 
 
 
 ---
+
 <!-- 
-PRESENTER NOTES - Agenda
-- Timing: 10-15 seconds (can skip if short on time)
-- Speaking: "We'll cover 5 key areas: concepts, what Cursor is, my workflow, MCP examples, and documentation"
-- Alternative: Skip this slide and mention agenda verbally
-- For 5-min version: DELETE THIS SLIDE
+PRESENTER NOTES - The AI Stack: How It All Fits Together
+- Timing: 40-45 seconds
+- Speaking: "Let me show you how these pieces fit together"
+- Walk through the diagram: "Model is the brain, Tools are capabilities, Agent orchestrates, MCP is the protocol"
+- Key insight: "Without an agent, the model can't use tools. Without MCP, you'd have to hand-wire everything"
+- Emphasize: "Cursor puts all of this inside your editor"
+- Transition: "Let's break down each piece"
 -->
 
-# Agenda
+## The AI Stack: How It All Fits Together
 
-
-
-1. **Concepts** - Models, MCP (3-4 min)
-2. **Cursor** - What it is and why it matters (2-3 min)
-3. **Workflow** - How I use Cursor (3-4 min)
-4. **MCP Examples** - PDFs & Databases (3-4 min)
-5. **ADR & Commits** - Documentation & standards (1-2 min)
+<img src="assets/ai-stack-diagram.svg" alt="AI Stack Diagram" style="max-width: 50%; height: auto; margin: 0 auto; display: block;" />
 
 
 
 
 ---
+
 <!-- 
-PRESENTER NOTES - Section Header
-- Timing: 3-5 seconds (transition only)
-- Speaking: "First, let's establish the mental model"
-- For 5-min version: DELETE THIS SLIDE
--->
-
-# 1. Concepts & Differences
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - High-Level Overview
+PRESENTER NOTES - Breaking Down Each Piece: Models
 - Timing: 25-30 seconds
-- Speaking: "At a high level, we have models (the brain), tools (what it can use), agents (the orchestrator), and protocols like MCP (the wiring)"
-- Emphasize: "This talk is about how Cursor glues these together"
-- Key point: "Without hand-wiring every integration"
-- Transition: "Let's break down models first"
--->
-
-## High-Level Overview
-
-
-
-At a high level: a **model** (like an LLM) is the "brain", **tools** are things it can use (browser, editor, APIs), an **agent** is a system that decides when and how to use the model and tools to achieve goals, and **protocols like MCP** are standards for wiring these pieces together.
-
-
-This talk is really about how Cursor glues those pieces together so the model can safely touch your repo, databases, and docs without you hand‑wiring every integration.
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - Models (LLMs)
-- Timing: 20-25 seconds
-- Speaking: "LLMs are neural networks trained on massive text datasets - they predict the next token"
+- Speaking: "Let's break down each piece. Models are neural networks trained on massive datasets"
 - Key phrase: "stateless calculators on text" - emphasize this
-- Important: "They can't hit APIs, browse, or remember unless wrapped"
-- This sets up why we need agents and tools
-- Transition: "Which brings us to MCP"
+- Important: "They can't hit APIs, browse, or remember - they just generate text"
+- This is why we need agents and tools
+- Transition: "Which brings us to tools"
 -->
 
-## Models (LLMs)
+## Breaking Down Each Piece: Models
 
+**Models (LLMs)** are neural networks trained on huge text datasets. They predict the next token to generate or transform text (and sometimes code, images, etc.).
 
+**Key limitation**: LLMs are **"stateless calculators on text"**—they can't:
+- Hit APIs or browse the web
+- Remember long-term context
+- Execute code or run commands
+- Access databases or files
 
-A large language model is a neural network trained on huge text datasets so it can predict the next token and thereby generate or transform text (and sometimes code, images, etc.).
-
-
-
-LLMs by themselves are **"stateless calculators on text"**: given a prompt, they output text, but cannot directly hit APIs, browse, or remember long‑term unless wrapped by other components.
-
-
-
+**They need an agent + tools to be useful.**
 
 ---
+
 <!-- 
-PRESENTER NOTES - MCP (Model Context Protocol)
-- Timing: 20-25 seconds
-- Speaking: "MCP is an open standard - think of it as the USB-C of AI tools"
-- Key concept: "Servers expose tools, clients consume them"
-- Mention: "Standardized way to connect - no bespoke integrations"
-- If time allows, mention: "RAG and prompt chaining happen here"
-- Transition: "Now let's see how Cursor uses this"
+PRESENTER NOTES - Breaking Down Each Piece: Tools & Agents
+- Timing: 30-35 seconds
+- Speaking: "Tools are what the model can use - browser, editor, APIs, databases"
+- Agent: "The orchestrator that decides when to use the model vs tools, plans steps, executes"
+- Key insight: "Without an agent, the model can't coordinate multiple tools or plan multi-step tasks"
+- Transition: "And MCP is how they all connect"
 -->
 
-## MCP (Model Context Protocol)
+## Breaking Down Each Piece: Tools & Agents
 
+**Tools** are capabilities the model can use:
+- Browser, editor, APIs, databases, file systems
+- Each tool does one thing well (search, edit, query, etc.)
 
+**Agents** are the orchestrators:
+- Decide *when* to use the model vs. tools
+- Plan multi-step tasks
+- Execute actions and observe results
+- Iterate until the goal is achieved
 
-**MCP** is an open standard that defines how AI clients (agents, assistants, IDE plugins) can connect to "servers" that expose tools and resources (like APIs, databases, docs, internal services).
-
-**MCP servers** <-> **MCP clients/hosts**
-
-
-<!-- skip if short on time -->
-<!-- 
-- **MCP Server**: 
-backend services that offer MCP tools (callable actions) and resources (read‑only context like docs or DB views). 
-- **MCP clients/hosts**: 
-apps like Claude Desktop, Cursor, or a custom agent that speak MCP to discover and use those tools/resources in a standardized way.
--->
-
+**Without an agent**, the model can't coordinate tools or plan complex tasks.
 
 ---
+
+<!-- 
+PRESENTER NOTES - Breaking Down Each Piece: MCP
+- Timing: 25-30 seconds
+- Speaking: "MCP is the protocol that connects everything - think USB-C for AI tools"
+- Key concept: "Standardized way to expose tools as MCP servers"
+- Mention: "PDF readers, databases, APIs - all pluggable via MCP"
+- This is the "aha" moment - standardized wiring
+- Transition: "Now let's see how Cursor puts it all together"
+-->
+
+## Breaking Down Each Piece: MCP
+
+**MCP (Model Context Protocol)** is the standardized wiring:
+- Open standard for connecting AI clients to tools
+- Think "USB‑C for AI tools" — plug and play
+
+**How it works**:
+- Tools expose themselves as **MCP servers** (PDF readers, databases, APIs)
+- AI clients (like Cursor) discover and connect via **MCP protocol**
+- Agent can call tools through standardized, safe interfaces
+
+**Without MCP**, you'd hand-wire every integration. With MCP, tools are pluggable.
+
+---
+
 <!-- 
 PRESENTER NOTES - Section Header
 - Timing: 3-5 seconds
-- Speaking: "So what is Cursor?"
-- For 5-min version: DELETE THIS SLIDE
+- Speaking: "So what does this look like in practice?"
 -->
 
-# 2. Cursor Overview
-
+# Cursor in Practice
 
 
 
 ---
+
 <!-- 
 PRESENTER NOTES - Cursor in One Sentence
-- Timing: 15-20 seconds
-- Speaking: Read the sentence slowly, emphasize key words: "VS Code fork", "bakes in", "programmable environment"
-- Key insight: "Your codebase becomes programmable from chat"
+- Timing: 20-25 seconds
+- Speaking: "Cursor is a VS Code fork that bakes an agent, project index, and MCP into the editor"
+- Key phrase: "Treat your codebase + infra as a programmable environment from chat"
+- Contrast: "You talk in tasks, it plans edits, runs tools, shows you a patch - not just autocomplete"
 - This is the core value proposition
-- Transition: "But what makes it different from other AI tools?"
+- Transition: "Here's how it feels to use"
 -->
 
 ## Cursor in One Sentence
 
+**Cursor is a VS Code fork that bakes an agent, a project index, and MCP into the editor so you can treat your codebase + infra as a programmable environment from chat.**
 
-
-**Cursor is a VS Code fork that bakes an agent, a code search/index layer, and MCP into the editor so you can treat your codebase + infra as a programmable environment from chat.**
-
-
-
+You talk in tasks, it plans edits, runs tools, and shows you a patch instead of just sprinkling autocomplete.
 
 ---
+
 <!-- 
-PRESENTER NOTES - What Makes Cursor Different
-- Timing: 30-35 seconds
-- Speaking: "Traditional assistants just suggest - you still do the work"
-- Contrast: "Cursor actually executes - it does the work"
-- Emphasize each bullet: Executes, Understands, Uses tools, Runs tests
-- Key differentiator: "It understands your entire repo, not just the file you're editing"
-- Transition: "Think of it as..."
+PRESENTER NOTES - How It Feels to Use
+- Timing: 40-45 seconds (this is the "wow" moment)
+- Speaking: "Here's a concrete example: Migrate auth to JWT, keep RBAC semantics, update tests"
+- Walk through what Cursor does:
+  - "Scans relevant code via its index"
+  - "Proposes a plan with steps and files"
+  - "Edits multiple files and runs tests"
+  - "Shows diffs and a conventional commit message"
+- Key point: "You still review and commit, but search, boilerplate, and wiring are offloaded"
+- This is the demo moment - emphasize the end-to-end flow
+- Transition: "How does it know what to do? Rules."
 -->
 
-## What Makes Cursor Different
+## How It Feels to Use
 
+You: "Migrate auth to JWT, keep RBAC semantics, update tests."
 
+Cursor:
 
-**Traditional AI coding assistants:**
-- Suggest code snippets
-- Require copy-paste
-- No context of your full codebase
-- Can't execute or test
+- Scans relevant code via its index
+- Proposes a plan (steps + files)
+- Edits multiple files and runs tests
+- Shows diffs + a conventional commit message
 
-
-
-**Cursor:**
-- **Executes** multi-step plans
-- **Understands** your entire repo (project graph)
-- **Uses tools** via MCP (databases, PDFs, APIs)
-- **Runs tests** and shows you diffs before committing
-
-
-
+You still review and commit, but the search, boilerplate, and wiring across the repo are offloaded to the agent.
 
 ---
+
 <!-- 
-PRESENTER NOTES - How to Think About Cursor
+PRESENTER NOTES - Rules: Teaching Cursor Your Taste
 - Timing: 25-30 seconds
-- Speaking: "Think of it as an AI pair programmer that actually runs in your editor"
-- Go through each component quickly:
-  - Editor shell: "Familiar VS Code experience"
-  - Model runner: "Your choice of LLM, cloud or local"
-  - Project graph: "It knows your entire codebase structure"
-  - Agent runtime: "It plans, edits, executes, shows you diffs"
-  - MCP client: "Pluggable tools for databases, PDFs, APIs"
-- Transition: "Let me show you how I use it"
+- Speaking: "Rules live in .cursor/rules - think of it as team brain in markdown"
+- Two types: "Always-on: workflow, architecture, code style"
+- "On-demand: testing, bug-fix protocol, conventional commits"
+- Key benefit: "You change the rules, not your prompts, and the agent adapts across the whole codebase"
+- This is how you customize Cursor for your team
+- Transition: "Now let's see MCP power-ups"
 -->
 
-## How to Think About Cursor
+## Rules: Teaching Cursor Your Taste
 
-**"AI pair programmer that actually runs in your editor"**
+Rules live in `.cursor/rules/*.mdc` and act like **team brain in markdown**:
 
-- **Editor shell** – VS Code UX, extensions, LSPs, terminals, git
-- **Model runner** – Your chosen LLMs (cloud or local) + long-context orchestration
-- **Project graph** – Internal index over files/symbols for "repo‑aware" reasoning
-- **Agent runtime** – Multi-step plans, file edits, command execution, review diffs
-- **MCP client** – Pluggable tools (PDF, Postgres, APIs, custom) exposed as structured actions
+- **Always‑on**: workflow, architecture, code style.
 
+- **On‑demand**: testing, bug‑fix protocol, conventional commits.
+
+You change the rules, not your prompts, and the agent adapts across the whole codebase.
 
 ---
+
 <!-- 
 PRESENTER NOTES - Section Header
 - Timing: 3-5 seconds
-- Speaking: "Here's how I actually use it day-to-day"
-- For 5-min version: DELETE THIS SLIDE
+- Speaking: "Now let's see MCP in action"
 -->
 
-# 3. My Workflow
-
+# MCP: Real Power-Ups
 
 
 
 ---
+
 <!-- 
-PRESENTER NOTES - Repository Structure
-- Timing: 20-25 seconds
-- Speaking: "The key is the .cursor/rules directory - these are markdown files"
-- Point out: "Rules guide the agent automatically - no need to repeat instructions"
-- Mention: "They're version-controlled, shareable with your team"
-- Transition: "Let me show you the rule system"
--->
-
-## Repository Structure
-
-
-
-```text
-cursor-demo/
-├── .cursor/rules/          # Rule definitions
-│   ├── 010-workflow.mdc
-│   ├── 011-conventional-commits.mdc
-│   └── ...
-├── docs/
-│   ├── workflow-guide.md   # Demo script
-│   ├── examples/           # Sample assets
-│   └── templates/          # ADR, commits
-└── README.md
-```
-
-
-
-Rules are markdown files that guide the agent's behavior automatically.
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - Rule System
-- Timing: 20-25 seconds
-- Speaking: "Rules come in two types: always-on and on-demand"
-- Always-on: "These guide every interaction"
-- On-demand: "These activate contextually - like when you commit"
-- Key benefit: "No need to repeat instructions - the agent remembers"
-- Transition: "Here's a concrete example"
--->
-
-## Rule System
-
-
-
-**Always-on rules:**
-- Workflow guidelines
-- Codebase structure
-- General principles
-
-
-**On-demand rules:**
-- Conventional commits (when committing)
-- Testing (when writing tests)
-- Bug handling (when needed)
-
-
-The agent reads these rules and applies them without you having to repeat instructions.
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - Workflow Example
+PRESENTER NOTES - Two Killer MCP Uses
 - Timing: 35-40 seconds
-- Speaking: "Let me walk through a real example: adding usage-based billing"
-- Step 1: "I just describe it in natural language"
-- Step 2: "The agent reads my existing code, understands the patterns, writes new code, runs tests"
-- Step 3: "I review the diffs - the agent explains what it did"
-- Step 4: "It even generates the commit message using conventional commits"
-- Key point: "All inside the editor, with MCP providing safe access to databases and docs"
-- This is the "wow" moment - emphasize the end-to-end flow
-- Transition: "Now let's see MCP in action"
--->
-
-## Workflow Example
-
-
-
-**End-to-end story: "Add usage-based billing to an existing monolith"**
-
-
-
-1. **Describe task** - "Add feature X" in natural language
-2. **AI agent executes** - Reads files, understands existing billing code, writes new code, runs tests
-3. **Review changes** - Check diffs, agent explains what it did
-4. **Commit** - Agent generates conventional commit message automatically
-
-
-All of this runs "inside" your editor, with MCP tools providing safe access to extra context when needed.
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - Section Header
-- Timing: 3-5 seconds
-- Speaking: "Now let's see MCP in practice"
-- For 5-min version: DELETE THIS SLIDE
--->
-
-# 4. MCP in Practice
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - MCP: Two Killer Uses
-- Timing: 30-35 seconds
-- Speaking: "Two killer use cases for MCP in Cursor"
-- PDFs: "Turn PDFs into queryable data - ask questions about RFPs, specs, documentation"
-- Postgres: "Database becomes a first-class tool - ask for schema, queries, optimization suggestions"
+- Speaking: "Two killer use cases for MCP"
+- PDFs: "Turn PDFs into queryable docs - ask to compare RFPs and get a diff instead of skimming 40 pages"
+- Postgres: "Database becomes a first-class tool - ask for slow queries and get both analysis and migration drafts"
 - Key benefit: "The agent can actually read your docs and query your DB"
-- Transition: "Let me show you what actually happens"
+- This shows the power of MCP integration
+- Transition: "One more safety feature..."
 -->
 
-## MCP in Cursor: Two Killer Uses
+## Two Killer MCP Uses
 
-**PDFs as queryable data**
-- MCP PDF server turns `docs/*.pdf` into structured text the agent can search and summarise.
+**PDFs as queryable docs**
+
+- MCP PDF server turns `docs/*.pdf` into structured text.
+
+- You can ask: *"Compare RFP‑A and RFP‑B requirements"* and get a diff instead of skimming 40 pages.
 
 **Postgres as a first‑class tool**
-- You ask: "Find slow queries and propose indexes"; the agent inspects schema + stats and drafts migrations.
 
+- MCP Postgres exposes `schema`, `runQuery`, `suggestIndexes`.
 
-
-
----
-<!-- 
-PRESENTER NOTES - PDF Reader MCP
-- Timing: 25-30 seconds
-- Speaking: "Here's what happens when you ask about a PDF"
-- Walk through the steps: "Cursor calls the tool, server extracts text, returns structured content, agent summarizes"
-- Key point: "You get chat over PDFs with guarantees - you know exactly what the tool did"
-- For 5-min version: This can be merged into previous slide or removed
--->
-
-## PDF Reader MCP: What Actually Happens
-
-
-
-**Example prompt:**
-```text
-"Read and summarize the key points from 
-docs/examples/demo-brief.pdf"
-```
-
-
-
-**What happens:**
-1. Cursor (MCP client) calls the `pdf-reader` tool
-2. MCP server extracts text from the PDF (parallel processing)
-3. Server returns structured content (pages, sections)
-4. Agent summarizes and answers questions on top of that
-
-
-
-You get "chat over PDFs" with strong guarantees about what the tool actually did.
-
-
-
+- You can say: *"Show slow queries and propose indexes"* and get both analysis and migration drafts.
 
 ---
+
 <!-- 
-PRESENTER NOTES - PostgreSQL MCP
-- Timing: 25-30 seconds
-- Speaking: "Same idea with databases - you can query, explore, optimize"
-- Walk through examples: "Show schema, find data, suggest optimizations"
-- Emphasize safety: "Read-only by default - safe to explore"
-- Key benefit: "Schema-aware code generation - the agent knows your DB structure"
-- For 5-min version: This can be merged into previous slide or removed
--->
-
-## PostgreSQL MCP: What Actually Happens
-
-
-
-**Example prompts:**
-```text
-"Show me the schema for the cursor_demo database"
-"Find all orders for user alice@example.com"
-"Suggest indexes to optimize query performance"
-```
-
-
-
-**What happens:**
-1. Agent calls MCP Postgres tools (`get_schema`, `query_data`)
-2. Server executes queries safely (read-only by default)
-3. Results come back as structured data
-4. Agent uses this to generate code, migrations, or insights
-
-
-
-**Benefits:** Schema-aware code generation, query optimization, direct database exploration from Cursor.
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - Sequential Thinking MCP (Optional)
-- Timing: 15-20 seconds (if time allows)
-- Speaking: "One more MCP tool worth mentioning: Sequential Thinking"
-- Key benefit: "Forces the agent to plan before executing - fewer big-bang mistakes"
-- Use case: "Great for complex multi-system changes"
-- For 5-min version: SKIP THIS SLIDE
+PRESENTER NOTES - Sequential Thinking (Safety Rails)
+- Timing: 20-25 seconds (if time allows)
+- Speaking: "One more MCP tool: Sequential Thinking - safety rails for risky changes"
+- Key benefit: "Forces the agent to plan before executing - fewer yolo refactors"
+- Use case: "Great for payments, auth, data migrations - more reviewable steps"
+- For 5-min version: Can skip if running short on time
 -->
 
 <!-- skip if short on time -->
 
-## Sequential Thinking MCP (Optional)
+## Sequential Thinking (Safety Rails)
 
+- MCP "sequential thinking" forces the agent to write a step‑by‑step plan before touching code.
 
-
-- Forces the agent to write a step‑by‑step plan before touching code.
-- Great for multi‑system changes: auth, payments, data pipelines.
-- In practice: fewer "hallucinated" big‑bang edits, more reviewable, incremental steps.
-
-
-
+- Great for risky changes: payments, auth, data migrations—fewer "yolo refactors", more reviewable steps.
 
 ---
+
 <!-- 
-PRESENTER NOTES - Section Header
-- Timing: 3-5 seconds
-- Speaking: "Finally, documentation and standards"
-- For 5-min version: DELETE THIS SLIDE
--->
-
-# 5. ADR & Conventional Commits
-
-
-
-
----
-<!-- 
-PRESENTER NOTES - ADRs & Conventional Commits
+PRESENTER NOTES - Hygiene on Autopilot
 - Timing: 20-25 seconds
-- Speaking: "Documentation and standards happen automatically"
-- ADRs: "Cursor drafts Architecture Decision Records from context - you just review"
-- Commits: "Conventional commit messages generated automatically from your description"
-- Key benefit: "Structured decisions and history without extra effort"
-- For 5-min version: This can be condensed or removed
+- Speaking: "Finally, documentation and standards happen automatically"
+- ADRs: "Cursor drafts Architecture Decision Records from context - you just edit and commit"
+- Commits: "Conventional commit messages generated automatically"
+- Key benefit: "Future-you friendly history and docs almost for free"
+- This shows the long-term value
+- Transition: "Questions?"
 -->
 
-## ADRs & Conventional Commits (on Autopilot)
+## Hygiene on Autopilot
 
+- **ADRs** – Cursor can draft Architecture Decision Records from the current context; you just edit and commit.
 
+- **Conventional commits** – The agent turns "what changed" into clean `feat/fix/docs` messages.
 
-**ADRs** – Cursor pulls context (code, DB, discussion) and drafts Architecture Decision Records into a template; you review and tweak.
-
-**Conventional commits** – Rules + agent generate consistent `feat/fix/docs` messages from a natural language summary of the change.
-
-**Result:** decisions and history stay structured without extra effort from the team.
+You get future‑you friendly history and docs almost "for free".
 
 ---
+
 <!-- 
 PRESENTER NOTES - Questions Slide
 - Timing: 5 seconds (then Q&A)
@@ -804,12 +577,12 @@ PRESENTER NOTES - Questions Slide
 
 # Questions?
 
-
-
 **Demo repository:**  
+
 `github.com/yourusername/cursor-demo`
 
-
 **Resources:**
+
 - Cursor: cursor.sh
+
 - MCP: modelcontextprotocol.io
