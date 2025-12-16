@@ -513,14 +513,12 @@ PRESENTER NOTES - Two Killer MCP Uses
 **PDFs as queryable docs**
 
 - MCP PDF server turns `docs/*.pdf` into structured text.
-
-- You can ask: *"Compare RFP‑A and RFP‑B requirements"* and get a diff instead of skimming 40 pages.
+Great for: greenfield features, legacy systems you only know via docs, and any “please read this 40‑page PDF” work.
 
 **Postgres as a first‑class tool**
 
 - MCP Postgres exposes `schema`, `runQuery`, `suggestIndexes`.
-
-- You can say: *"Show slow queries and propose indexes"* and get both analysis and migration drafts.
+- You can say: *"Show slow queries and propose indexes"*
 
 ---
 
